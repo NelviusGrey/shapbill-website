@@ -182,6 +182,35 @@ main,
   background: rgba(255, 255, 255, 0.05);
 }
 
+.nav-links a,
+.download-link,
+.primary-action,
+.secondary-action,
+.feature-card,
+.steps-list li,
+.download-card,
+.contact-grid a {
+  transition:
+    border-color 240ms ease,
+    background 240ms ease,
+    box-shadow 240ms ease,
+    color 240ms ease,
+    transform 240ms ease;
+}
+
+.download-link:hover,
+.primary-action:hover,
+.secondary-action:hover,
+.download-card:hover,
+.contact-grid a:hover {
+  transform: translateY(-3px);
+}
+
+.primary-action:hover,
+.download-link:hover {
+  box-shadow: 0 24px 62px rgba(37, 240, 140, 0.34);
+}
+
 .hero-section {
   min-height: calc(100vh - 96px);
   display: grid;
@@ -197,7 +226,7 @@ main,
   min-width: 0;
   translate: 0 var(--copy-scroll-shift, 0);
   will-change: transform, translate;
-  animation: copyGlide 16s ease-in-out 1.4s infinite alternate;
+  animation: copyGlide 16s ease-in-out 2.7s infinite alternate;
 }
 
 .hero-copy .eyebrow,
@@ -211,19 +240,23 @@ main,
 }
 
 .hero-copy h1 {
-  animation-delay: 120ms;
+  animation-delay: 1320ms;
 }
 
 .hero-copy .hero-subtitle {
-  animation-delay: 220ms;
+  animation-delay: 1460ms;
 }
 
 .hero-actions {
-  animation-delay: 330ms;
+  animation-delay: 1600ms;
 }
 
 .release-strip {
-  animation-delay: 430ms;
+  animation-delay: 1720ms;
+}
+
+.hero-copy .eyebrow {
+  animation-delay: 1180ms;
 }
 
 .eyebrow {
@@ -326,74 +359,94 @@ h3 {
 
 .hero-visual {
   position: relative;
-  min-height: 620px;
+  min-height: 650px;
   isolation: isolate;
-  perspective: 1500px;
+  perspective: 1800px;
 }
 
 .phone-stage {
-  opacity: 0;
   translate: 0 var(--stage-scroll-shift, 0);
+  transform: rotateX(var(--hero-tilt-y, 0deg)) rotateY(var(--hero-tilt-x, 0deg));
+  transition: transform 650ms cubic-bezier(0.19, 1, 0.22, 1);
   will-change: transform, translate;
-  transform: translateX(96px) translateY(36px) scale(0.96);
-  animation: stageRise 1700ms 180ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
 }
 
 .mockup-shadow {
   position: absolute;
-  left: 5%;
-  right: -7%;
-  bottom: 48px;
-  height: 92px;
+  left: -4%;
+  right: -14%;
+  bottom: 38px;
+  height: 112px;
   border-radius: 999px;
   background:
-    radial-gradient(ellipse at 52% 42%, rgba(0, 0, 0, 0.55), transparent 62%),
-    radial-gradient(ellipse at 45% 40%, rgba(37, 240, 140, 0.16), transparent 68%);
-  filter: blur(6px);
+    radial-gradient(ellipse at 54% 42%, rgba(0, 0, 0, 0.72), transparent 63%),
+    radial-gradient(ellipse at 41% 42%, rgba(37, 240, 140, 0.16), transparent 68%);
+  filter: blur(8px);
   opacity: 0.95;
 }
 
 .laptop {
   position: absolute;
   z-index: 1;
-  width: min(690px, 98vw);
+  width: min(735px, 105vw);
+  opacity: 0;
+  translate: 130px 26px;
   transform: var(--laptop-transform);
-  animation: laptopFloat 15s ease-in-out 500ms infinite;
+  animation:
+    laptopEnter 1450ms 120ms cubic-bezier(0.19, 1, 0.22, 1) forwards,
+    laptopFloat 15s ease-in-out 1750ms infinite;
   transform-style: preserve-3d;
+  will-change: transform, translate, opacity;
 }
 
 .laptop-main {
-  right: -10%;
-  top: 118px;
-  --laptop-transform: rotateX(3deg) rotateY(-10deg) rotateZ(0deg);
+  right: -17%;
+  top: 96px;
+  --laptop-transform: rotateX(4deg) rotateY(-17deg) rotateZ(-1deg);
 }
 
 .laptop-screen {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 24px 24px 18px 18px;
+  padding: 16px 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 26px 26px 18px 18px;
   background:
-    linear-gradient(145deg, #26312d, #030504 42%, #121a16),
+    linear-gradient(145deg, #5a6460 0%, #252e2a 8%, #030504 42%, #121a16 100%),
     #020403;
   box-shadow:
-    0 52px 110px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    0 50px 100px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform: rotateX(1deg);
+  transform-origin: bottom center;
 }
 
 .laptop-screen::before {
   position: absolute;
   left: 50%;
-  top: 6px;
+  top: 7px;
   z-index: 2;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #111916;
+  background: radial-gradient(circle at 35% 35%, #52615d, #0a0e0c 62%);
   content: "";
   transform: translateX(-50%);
+}
+
+.laptop-screen::after {
+  position: absolute;
+  inset: 16px;
+  border-radius: 14px 14px 10px 10px;
+  background:
+    linear-gradient(115deg, transparent 0 46%, rgba(255, 255, 255, 0.22) 48%, transparent 57%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 35%);
+  content: "";
+  mix-blend-mode: screen;
+  opacity: 0.38;
+  pointer-events: none;
 }
 
 .laptop-screen img {
@@ -402,21 +455,40 @@ h3 {
   border-radius: 14px 14px 10px 10px;
   object-fit: cover;
   object-position: center top;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.laptop-hinge {
+  position: relative;
+  z-index: 2;
+  width: 69%;
+  height: 13px;
+  margin: -4px auto 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3) 18%, rgba(4, 8, 6, 0.9) 50%, rgba(255, 255, 255, 0.24) 82%, transparent),
+    linear-gradient(180deg, #68716d, #101715);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .laptop-deck {
   position: relative;
-  width: 84%;
-  height: 120px;
-  margin: -6px auto 0;
-  border-radius: 0 0 34px 34px;
+  width: 93%;
+  height: 158px;
+  margin: -9px auto 0;
+  border-radius: 5px 5px 36px 36px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 22%),
-    linear-gradient(135deg, #5d6764 0%, #1b2420 48%, #050706 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 18%),
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.18), transparent 32%),
+    linear-gradient(135deg, #7a837f 0%, #2f3935 42%, #090d0b 100%);
   box-shadow:
-    0 34px 68px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transform: perspective(780px) rotateX(62deg);
+    0 36px 74px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -24px 36px rgba(0, 0, 0, 0.32);
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+  transform: perspective(920px) rotateX(62deg) translateY(-8px);
   transform-origin: top center;
 }
 
@@ -434,34 +506,41 @@ h3 {
 
 .keyboard {
   position: absolute;
-  left: 9%;
-  right: 9%;
-  top: 19px;
-  height: 46px;
-  border-radius: 10px;
+  left: 12%;
+  right: 12%;
+  top: 24px;
+  height: 58px;
+  border-radius: 12px;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.28) 0 18px,
-      transparent 18px 23px
+      rgba(255, 255, 255, 0.24) 0 15px,
+      transparent 15px 21px
     ),
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.16) 0 10px,
-      transparent 10px 16px
-    );
-  opacity: 0.5;
+      rgba(0, 0, 0, 0.36) 0 8px,
+      transparent 8px 18px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  opacity: 0.72;
 }
 
 .trackpad {
   position: absolute;
   left: 50%;
-  bottom: 18px;
-  width: 27%;
-  height: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
+  bottom: 21px;
+  width: 29%;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 13px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.14)),
+    rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 20px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%);
 }
 
@@ -469,30 +548,38 @@ h3 {
   position: absolute;
   overflow: visible;
   aspect-ratio: 9 / 16;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 48px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 44px;
   background:
-    linear-gradient(145deg, #1f2824 0%, #030504 38%, #111815 100%),
+    linear-gradient(145deg, #5e6864 0%, #151d1a 10%, #020403 44%, #151b18 100%),
     #020403;
   box-shadow:
-    0 48px 100px rgba(0, 0, 0, 0.54),
-    0 0 0 8px rgba(255, 255, 255, 0.035),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    inset 0 -28px 42px rgba(255, 255, 255, 0.04);
+    0 38px 78px rgba(0, 0, 0, 0.58),
+    0 10px 20px rgba(0, 0, 0, 0.42),
+    0 0 0 7px rgba(255, 255, 255, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -30px 46px rgba(255, 255, 255, 0.045);
+  opacity: 0;
+  translate: 86px 28px;
   transform: var(--phone-transform);
-  animation: phoneFloat 13s ease-in-out infinite;
+  animation:
+    phoneEnter 1200ms 780ms cubic-bezier(0.19, 1, 0.22, 1) forwards,
+    phoneFloat 13s ease-in-out 1850ms infinite;
+  will-change: transform, translate, opacity;
 }
 
 .phone::before {
   position: absolute;
   left: 50%;
-  top: 18px;
-  z-index: 2;
-  width: 31%;
-  height: 20px;
+  top: 19px;
+  z-index: 3;
+  width: 34%;
+  height: 18px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #101816, #020403);
+  background:
+    radial-gradient(circle at 72% 50%, #23322d 0 3px, transparent 4px),
+    linear-gradient(180deg, #18201d, #020403);
   content: "";
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -505,7 +592,7 @@ h3 {
   right: -5px;
   top: 24%;
   width: 4px;
-  height: 76px;
+  height: 72px;
   border-radius: 999px;
   background: linear-gradient(180deg, #1f2926, #060908);
   box-shadow: -1px 0 0 rgba(255, 255, 255, 0.08);
@@ -541,23 +628,44 @@ h3 {
 }
 
 .phone-mobile {
-  left: 1%;
-  top: 118px;
+  left: -2%;
+  top: 142px;
   z-index: 4;
-  width: min(228px, 42vw);
-  --phone-transform: rotate(-9deg);
-  animation-delay: 260ms;
+  width: min(238px, 42vw);
+  --phone-transform: rotateY(8deg) rotateZ(-9deg);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 34px;
+  background: #eafff2;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.phone-screen::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.24), transparent 34%),
+    linear-gradient(78deg, transparent 0 50%, rgba(255, 255, 255, 0.18) 54%, transparent 68%);
+  content: "";
+  mix-blend-mode: screen;
+  opacity: 0.42;
+  pointer-events: none;
 }
 
 .phone img {
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 36px;
-  background: #eafff2;
   object-fit: cover;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  filter: saturate(1.08) contrast(1.03);
 }
 
 .reveal {
@@ -567,15 +675,73 @@ h3 {
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(42px);
+  filter: blur(10px);
+  transform: translateY(58px) scale(0.985);
   transition:
     opacity 1200ms ease,
+    filter 1200ms ease,
     transform 1200ms cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .js .reveal.is-visible {
   opacity: 1;
+  filter: blur(0);
   transform: none;
+}
+
+.js .reveal .feature-card,
+.js .reveal .steps-list li,
+.js .reveal .download-card,
+.js .reveal .contact-grid a,
+.js .proof-band.reveal div,
+.js .split-section.reveal .section-heading,
+.js .download-section.reveal .download-copy,
+.js .company-section.reveal .company-logo-wrap,
+.js .company-section.reveal .company-copy {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms ease,
+    border-color 260ms ease,
+    background 260ms ease,
+    box-shadow 260ms ease,
+    transform 900ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.js .reveal.is-visible .feature-card,
+.js .reveal.is-visible .steps-list li,
+.js .reveal.is-visible .download-card,
+.js .reveal.is-visible .contact-grid a,
+.js .proof-band.reveal.is-visible div,
+.js .split-section.reveal.is-visible .section-heading,
+.js .download-section.reveal.is-visible .download-copy,
+.js .company-section.reveal.is-visible .company-logo-wrap,
+.js .company-section.reveal.is-visible .company-copy {
+  opacity: 1;
+  transform: none;
+}
+
+.js .reveal.is-visible .feature-card:nth-child(2),
+.js .reveal.is-visible .steps-list li:nth-child(2),
+.js .reveal.is-visible .download-card:nth-child(2),
+.js .proof-band.reveal.is-visible div:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.js .reveal.is-visible .feature-card:nth-child(3),
+.js .reveal.is-visible .steps-list li:nth-child(3),
+.js .proof-band.reveal.is-visible div:nth-child(3) {
+  transition-delay: 190ms;
+}
+
+.js .reveal.is-visible .feature-card:nth-child(4),
+.js .reveal.is-visible .steps-list li:nth-child(4),
+.js .proof-band.reveal.is-visible div:nth-child(4) {
+  transition-delay: 280ms;
+}
+
+.js .reveal.is-visible .feature-card:nth-child(5) {
+  transition-delay: 370ms;
 }
 
 .proof-band {
@@ -631,6 +797,14 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.035);
+}
+
+.feature-card:hover,
+.steps-list li:hover {
+  border-color: rgba(37, 240, 140, 0.52);
+  background: rgba(25, 179, 124, 0.075);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
 }
 
 .feature-card span {
@@ -859,7 +1033,7 @@ code {
   }
 
   .hero-visual {
-    min-height: 640px;
+    min-height: 660px;
   }
 }
 
@@ -886,26 +1060,26 @@ code {
   }
 
   .hero-visual {
-    min-height: 700px;
+    min-height: 610px;
   }
 
   .laptop-main {
     left: 50%;
     right: auto;
-    top: 44px;
-    width: min(540px, 118vw);
-    --laptop-transform: translateX(-50%) rotateX(2deg) rotateY(-5deg);
+    top: -22px;
+    width: min(560px, 126vw);
+    --laptop-transform: translateX(-50%) rotateX(3deg) rotateY(-8deg) rotateZ(-1deg);
   }
 
   .laptop-deck {
-    height: 96px;
+    height: 112px;
   }
 
   .phone-mobile {
-    left: 4%;
-    top: 248px;
-    width: min(214px, 54vw);
-    --phone-transform: rotate(-8deg);
+    left: 3%;
+    top: 176px;
+    width: min(198px, 52vw);
+    --phone-transform: rotateY(7deg) rotateZ(-8deg);
   }
 
   .phone-secondary {
@@ -982,6 +1156,20 @@ code {
   }
 }
 
+@keyframes laptopEnter {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes phoneEnter {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 @keyframes stageRise {
   to {
     opacity: 1;
@@ -1028,9 +1216,12 @@ code {
   .release-strip,
   .hero-copy,
   .phone-stage,
+  .laptop,
+  .phone,
   .js .reveal {
     opacity: 1;
     translate: 0 0;
+    filter: none;
     transform: none;
   }
 
