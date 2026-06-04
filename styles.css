@@ -373,22 +373,22 @@ h3 {
 
 .mockup-shadow {
   position: absolute;
-  left: -4%;
-  right: -14%;
-  bottom: 38px;
-  height: 112px;
+  left: -10%;
+  right: -10%;
+  bottom: 26px;
+  height: 124px;
   border-radius: 999px;
   background:
-    radial-gradient(ellipse at 54% 42%, rgba(0, 0, 0, 0.72), transparent 63%),
-    radial-gradient(ellipse at 41% 42%, rgba(37, 240, 140, 0.16), transparent 68%);
-  filter: blur(8px);
-  opacity: 0.95;
+    radial-gradient(ellipse at 62% 46%, rgba(0, 0, 0, 0.68), transparent 62%),
+    radial-gradient(ellipse at 36% 42%, rgba(37, 240, 140, 0.14), transparent 68%);
+  filter: blur(10px);
+  opacity: 0.9;
 }
 
 .laptop {
   position: absolute;
   z-index: 1;
-  width: min(735px, 105vw);
+  width: min(700px, 102vw);
   opacity: 0;
   translate: 130px 26px;
   transform: var(--laptop-transform);
@@ -400,25 +400,25 @@ h3 {
 }
 
 .laptop-main {
-  right: -17%;
-  top: 96px;
-  --laptop-transform: rotateX(4deg) rotateY(-17deg) rotateZ(-1deg);
+  right: -12%;
+  top: 104px;
+  --laptop-transform: rotateX(2deg) rotateY(-7deg) rotateZ(-1deg);
 }
 
 .laptop-screen {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  padding: 16px 16px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 26px 26px 18px 18px;
+  padding: 13px 13px 16px;
+  border: 1px solid rgba(238, 249, 243, 0.28);
+  border-radius: 18px 18px 14px 14px;
   background:
-    linear-gradient(145deg, #5a6460 0%, #252e2a 8%, #030504 42%, #121a16 100%),
+    linear-gradient(145deg, #727d78 0%, #202826 7%, #050706 29%, #111816 100%),
     #020403;
   box-shadow:
-    0 50px 100px rgba(0, 0, 0, 0.58),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    0 42px 82px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.78);
   transform: rotateX(1deg);
   transform-origin: bottom center;
 }
@@ -438,21 +438,21 @@ h3 {
 
 .laptop-screen::after {
   position: absolute;
-  inset: 16px;
-  border-radius: 14px 14px 10px 10px;
+  inset: 13px 13px 16px;
+  border-radius: 8px;
   background:
-    linear-gradient(115deg, transparent 0 46%, rgba(255, 255, 255, 0.22) 48%, transparent 57%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 35%);
+    linear-gradient(115deg, transparent 0 48%, rgba(255, 255, 255, 0.2) 51%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 34%);
   content: "";
   mix-blend-mode: screen;
-  opacity: 0.38;
+  opacity: 0.28;
   pointer-events: none;
 }
 
 .laptop-screen img {
   width: 100%;
   height: 100%;
-  border-radius: 14px 14px 10px 10px;
+  border-radius: 8px;
   object-fit: cover;
   object-position: center top;
   filter: saturate(1.06) contrast(1.04);
@@ -461,34 +461,34 @@ h3 {
 .laptop-hinge {
   position: relative;
   z-index: 2;
-  width: 69%;
-  height: 13px;
-  margin: -4px auto 0;
+  width: 78%;
+  height: 10px;
+  margin: -3px auto 0;
   border-radius: 999px;
   background:
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3) 18%, rgba(4, 8, 6, 0.9) 50%, rgba(255, 255, 255, 0.24) 82%, transparent),
-    linear-gradient(180deg, #68716d, #101715);
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55) 18%, rgba(85, 96, 92, 0.92) 50%, rgba(255, 255, 255, 0.45) 82%, transparent),
+    linear-gradient(180deg, #c4ccc8, #5b6762);
   box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 8px 18px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
 }
 
 .laptop-deck {
   position: relative;
-  width: 93%;
-  height: 158px;
-  margin: -9px auto 0;
-  border-radius: 5px 5px 36px 36px;
+  width: 96%;
+  height: 174px;
+  margin: -7px auto 0;
+  border-radius: 4px 4px 38px 38px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 18%),
-    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.18), transparent 32%),
-    linear-gradient(135deg, #7a837f 0%, #2f3935 42%, #090d0b 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.74), transparent 18%),
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.34), transparent 36%),
+    linear-gradient(135deg, #edf2ef 0%, #b6c0bb 42%, #66716c 100%);
   box-shadow:
-    0 36px 74px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -24px 36px rgba(0, 0, 0, 0.32);
-  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
-  transform: perspective(920px) rotateX(62deg) translateY(-8px);
+    0 38px 72px rgba(0, 0, 0, 0.48),
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -28px 42px rgba(71, 82, 77, 0.38);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  transform: perspective(980px) rotateX(64deg) translateY(-8px);
   transform-origin: top center;
 }
 
@@ -499,48 +499,49 @@ h3 {
   width: 25%;
   height: 9px;
   border-radius: 0 0 18px 18px;
-  background: linear-gradient(180deg, #28322f, #070b09);
+  background: linear-gradient(180deg, #aeb8b3, #57635e);
   content: "";
   transform: translateX(-50%);
 }
 
 .keyboard {
   position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 24px;
-  height: 58px;
-  border-radius: 12px;
+  left: 11%;
+  right: 11%;
+  top: 25px;
+  height: 64px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1f2927, #08100e);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 14px 24px rgba(0, 0, 0, 0.18);
+}
+
+.keyboard::before {
+  position: absolute;
+  inset: 7px 8px;
+  border-radius: 7px;
   background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.24) 0 15px,
-      transparent 15px 21px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.36) 0 8px,
-      transparent 8px 18px
-    ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.22));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  opacity: 0.72;
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0 12px, transparent 12px 18px),
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(0, 0, 0, 0.86) 9px 15px);
+  content: "";
+  opacity: 0.64;
 }
 
 .trackpad {
   position: absolute;
   left: 50%;
-  bottom: 21px;
-  width: 29%;
-  height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 13px;
+  bottom: 24px;
+  width: 28%;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.14)),
-    rgba(255, 255, 255, 0.06);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(99, 111, 106, 0.2)),
+    rgba(204, 216, 210, 0.3);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 10px 20px rgba(0, 0, 0, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 10px 20px rgba(0, 0, 0, 0.12);
   transform: translateX(-50%);
 }
 
@@ -628,11 +629,11 @@ h3 {
 }
 
 .phone-mobile {
-  left: -2%;
-  top: 142px;
+  left: -5%;
+  top: 82px;
   z-index: 4;
-  width: min(238px, 42vw);
-  --phone-transform: rotateY(8deg) rotateZ(-9deg);
+  width: min(206px, 38vw);
+  --phone-transform: rotateY(13deg) rotateZ(-13deg);
 }
 
 .phone-screen {
