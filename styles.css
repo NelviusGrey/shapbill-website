@@ -176,6 +176,13 @@ main,
   box-shadow: 0 18px 46px rgba(25, 179, 124, 0.28);
 }
 
+.download-link-secondary {
+  color: var(--text);
+  border: 1px solid var(--line-bright);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+}
+
 .secondary-action {
   color: var(--text);
   border: 1px solid var(--line-bright);
@@ -209,6 +216,12 @@ main,
 .primary-action:hover,
 .download-link:hover {
   box-shadow: 0 24px 62px rgba(37, 240, 140, 0.34);
+}
+
+.download-link-secondary:hover {
+  border-color: rgba(37, 240, 140, 0.72);
+  background: rgba(25, 179, 124, 0.1);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
 }
 
 .hero-section {
@@ -1047,12 +1060,21 @@ code {
 
   .nav-links {
     width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
     justify-content: flex-start;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
   }
 
   .nav-links a {
     padding-inline: 12px;
     font-size: 0.86rem;
+  }
+
+  .nav-links .download-link {
+    grid-column: span 1;
   }
 
   .hero-section {
