@@ -63,7 +63,7 @@ body::after {
   background-position: right 8vw top 120px;
   background-repeat: no-repeat;
   background-size: min(620px, 72vw);
-  opacity: 0.2;
+  opacity: 0.08;
   pointer-events: none;
 }
 
@@ -206,7 +206,7 @@ main,
 .hero-actions,
 .release-strip {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translate(-44px, 28px);
   animation: textRise 1400ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
 }
 
@@ -326,39 +326,55 @@ h3 {
 
 .hero-visual {
   position: relative;
-  min-height: 720px;
+  min-height: 620px;
   isolation: isolate;
+  perspective: 1500px;
 }
 
 .phone-stage {
   opacity: 0;
   translate: 0 var(--stage-scroll-shift, 0);
   will-change: transform, translate;
-  transform: translateY(42px) scale(0.97);
+  transform: translateX(96px) translateY(36px) scale(0.96);
   animation: stageRise 1700ms 180ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.mockup-shadow {
+  position: absolute;
+  left: 5%;
+  right: -7%;
+  bottom: 48px;
+  height: 92px;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 52% 42%, rgba(0, 0, 0, 0.55), transparent 62%),
+    radial-gradient(ellipse at 45% 40%, rgba(37, 240, 140, 0.16), transparent 68%);
+  filter: blur(6px);
+  opacity: 0.95;
 }
 
 .laptop {
   position: absolute;
   z-index: 1;
-  width: min(590px, 96vw);
+  width: min(690px, 98vw);
   transform: var(--laptop-transform);
   animation: laptopFloat 15s ease-in-out 500ms infinite;
+  transform-style: preserve-3d;
 }
 
 .laptop-main {
-  left: -16%;
-  top: 84px;
-  --laptop-transform: rotate(-2deg);
+  right: -10%;
+  top: 118px;
+  --laptop-transform: rotateX(3deg) rotateY(-10deg) rotateZ(0deg);
 }
 
 .laptop-screen {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  padding: 10px;
+  padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 22px;
+  border-radius: 24px 24px 18px 18px;
   background:
     linear-gradient(145deg, #26312d, #030504 42%, #121a16),
     #020403;
@@ -383,18 +399,70 @@ h3 {
 .laptop-screen img {
   width: 100%;
   height: 100%;
-  border-radius: 14px;
+  border-radius: 14px 14px 10px 10px;
   object-fit: cover;
   object-position: center top;
 }
 
-.laptop-base {
-  width: 76%;
-  height: 18px;
-  margin: 0 auto;
-  border-radius: 0 0 28px 28px;
-  background: linear-gradient(180deg, #1b2420, #050706);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+.laptop-deck {
+  position: relative;
+  width: 84%;
+  height: 120px;
+  margin: -6px auto 0;
+  border-radius: 0 0 34px 34px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 22%),
+    linear-gradient(135deg, #5d6764 0%, #1b2420 48%, #050706 100%);
+  box-shadow:
+    0 34px 68px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: perspective(780px) rotateX(62deg);
+  transform-origin: top center;
+}
+
+.laptop-deck::after {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 25%;
+  height: 9px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, #28322f, #070b09);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.keyboard {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 19px;
+  height: 46px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.28) 0 18px,
+      transparent 18px 23px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0 10px,
+      transparent 10px 16px
+    );
+  opacity: 0.5;
+}
+
+.trackpad {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 27%;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(-50%);
 }
 
 .phone {
@@ -470,6 +538,15 @@ h3 {
   opacity: 0.9;
   --phone-transform: rotate(7deg);
   animation-delay: 650ms;
+}
+
+.phone-mobile {
+  left: 1%;
+  top: 118px;
+  z-index: 4;
+  width: min(228px, 42vw);
+  --phone-transform: rotate(-9deg);
+  animation-delay: 260ms;
 }
 
 .phone img {
@@ -782,7 +859,7 @@ code {
   }
 
   .hero-visual {
-    min-height: 680px;
+    min-height: 640px;
   }
 }
 
@@ -809,22 +886,26 @@ code {
   }
 
   .hero-visual {
-    min-height: 760px;
+    min-height: 700px;
   }
 
   .laptop-main {
     left: 50%;
-    top: 10px;
-    width: min(530px, 116vw);
-    --laptop-transform: translateX(-50%) rotate(-1deg);
+    right: auto;
+    top: 44px;
+    width: min(540px, 118vw);
+    --laptop-transform: translateX(-50%) rotateX(2deg) rotateY(-5deg);
   }
 
-  .phone-main {
-    left: 50%;
-    right: auto;
-    top: 300px;
-    width: min(315px, 82vw);
-    --phone-transform: translateX(-50%) rotate(1deg);
+  .laptop-deck {
+    height: 96px;
+  }
+
+  .phone-mobile {
+    left: 4%;
+    top: 248px;
+    width: min(214px, 54vw);
+    --phone-transform: rotate(-8deg);
   }
 
   .phone-secondary {
@@ -887,7 +968,7 @@ code {
 @keyframes textRise {
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
 }
 
