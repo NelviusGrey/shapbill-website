@@ -1,7 +1,9 @@
 ShapBill for Windows
 
-1. Extract this ZIP folder.
-2. Open shapbill.exe inside the extracted folder.
-3. Keep the data folder and DLL files beside shapbill.exe. The app will not run if only the EXE is copied out.
+Use ShapBill-Setup-1.0.0-1.exe for the easiest install.
 
-This direct Windows build is unsigned for the first local launch, so Windows may show a security warning.
+The installer adds ShapBill to the Start Menu, creates a desktop shortcut, and registers an uninstall option in Windows settings. It installs without admin access.
+
+The ZIP file is only a fallback for manual troubleshooting. If you use the ZIP, extract everything first and keep the data folder and DLL files beside shapbill.exe.
+
+This Windows build is unsigned for the first local launch, so Windows may show a security warning.
