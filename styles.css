@@ -386,22 +386,23 @@ h3 {
 
 .mockup-shadow {
   position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: 26px;
-  height: 124px;
+  left: -12%;
+  right: -9%;
+  bottom: 18px;
+  height: 138px;
   border-radius: 999px;
   background:
-    radial-gradient(ellipse at 62% 46%, rgba(0, 0, 0, 0.68), transparent 62%),
-    radial-gradient(ellipse at 36% 42%, rgba(37, 240, 140, 0.14), transparent 68%);
-  filter: blur(10px);
-  opacity: 0.9;
+    radial-gradient(ellipse at 62% 52%, rgba(0, 0, 0, 0.78), transparent 60%),
+    radial-gradient(ellipse at 34% 40%, rgba(0, 0, 0, 0.52), transparent 58%),
+    radial-gradient(ellipse at 42% 45%, rgba(37, 240, 140, 0.13), transparent 72%);
+  filter: blur(13px);
+  opacity: 0.96;
 }
 
 .laptop {
   position: absolute;
   z-index: 1;
-  width: min(700px, 102vw);
+  width: min(740px, 104vw);
   opacity: 0;
   translate: 130px 26px;
   transform: var(--laptop-transform);
@@ -413,15 +414,15 @@ h3 {
 }
 
 .laptop-main {
-  right: -12%;
-  top: 104px;
-  --laptop-transform: rotateX(2deg) rotateY(-7deg) rotateZ(-1deg);
+  right: -17%;
+  top: 92px;
+  --laptop-transform: rotateX(7deg) rotateY(-15deg) rotateZ(-4deg);
 }
 
 .laptop-screen {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   padding: 13px 13px 16px;
   border: 1px solid rgba(238, 249, 243, 0.28);
   border-radius: 18px 18px 14px 14px;
@@ -429,7 +430,8 @@ h3 {
     linear-gradient(145deg, #727d78 0%, #202826 7%, #050706 29%, #111816 100%),
     #020403;
   box-shadow:
-    0 42px 82px rgba(0, 0, 0, 0.48),
+    0 48px 94px rgba(0, 0, 0, 0.58),
+    -18px 24px 52px rgba(0, 0, 0, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
     inset 0 -1px 0 rgba(0, 0, 0, 0.78);
   transform: rotateX(1deg);
@@ -458,7 +460,7 @@ h3 {
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 34%);
   content: "";
   mix-blend-mode: screen;
-  opacity: 0.28;
+  opacity: 0.18;
   pointer-events: none;
 }
 
@@ -467,8 +469,8 @@ h3 {
   height: 100%;
   border-radius: 8px;
   object-fit: cover;
-  object-position: center top;
-  filter: saturate(1.06) contrast(1.04);
+  object-position: left top;
+  filter: saturate(1.12) contrast(1.05) brightness(1.18);
 }
 
 .laptop-hinge {
@@ -497,7 +499,8 @@ h3 {
     radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.34), transparent 36%),
     linear-gradient(135deg, #edf2ef 0%, #b6c0bb 42%, #66716c 100%);
   box-shadow:
-    0 38px 72px rgba(0, 0, 0, 0.48),
+    0 46px 86px rgba(0, 0, 0, 0.54),
+    -20px 24px 52px rgba(0, 0, 0, 0.3),
     inset 0 2px 0 rgba(255, 255, 255, 0.72),
     inset 0 -28px 42px rgba(71, 82, 77, 0.38);
   clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
@@ -569,8 +572,8 @@ h3 {
     linear-gradient(145deg, #5e6864 0%, #151d1a 10%, #020403 44%, #151b18 100%),
     #020403;
   box-shadow:
-    0 38px 78px rgba(0, 0, 0, 0.58),
-    0 10px 20px rgba(0, 0, 0, 0.42),
+    0 44px 86px rgba(0, 0, 0, 0.68),
+    16px 20px 36px rgba(0, 0, 0, 0.48),
     0 0 0 7px rgba(255, 255, 255, 0.03),
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -30px 46px rgba(255, 255, 255, 0.045);
@@ -642,11 +645,11 @@ h3 {
 }
 
 .phone-mobile {
-  left: -5%;
-  top: 82px;
+  left: -7%;
+  top: 74px;
   z-index: 4;
-  width: min(206px, 38vw);
-  --phone-transform: rotateY(13deg) rotateZ(-13deg);
+  width: min(218px, 39vw);
+  --phone-transform: rotateX(2deg) rotateY(18deg) rotateZ(-15deg);
 }
 
 .phone-screen {
