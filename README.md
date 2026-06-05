@@ -10,7 +10,8 @@ This folder hosts the public ShapBill download page, privacy page, Android APK, 
 - `downloads/ShapBill-Setup-1.0.0-1.exe`: current Windows desktop installer
 - `downloads/shapbill-1.0.0+1-windows-x64.zip`: Windows desktop ZIP fallback
 - `media/nelviusgrey-tech-logo.png`: NelviusGrey Tech brand logo
-- `media/app-screen-desktop.png`: Windows desktop screenshot used in the laptop mockup
+- `media/shapbill-laptop-realistic-mockup.png`: realistic Windows laptop hero mockup
+- `media/app-screen-desktop.png`: Windows desktop screenshot fallback/source mockup
 - `privacy/index.html`: privacy page
 - `api/`: optional Vercel serverless API routes for AI features
 - `vercel.json`: download headers for release file hosting
